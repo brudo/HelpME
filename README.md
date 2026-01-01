@@ -5,7 +5,20 @@ Although I am setting this up, to be clear I am currently sidelined by an injury
 
 ## Components
 
-- HelpME Pace
-- HelpME Log
-- HelpME Sleep
-- HelpME ...
+### HelpME Pace
+An adaptive pomodoro-style pacing timer that adjusts work and rest intervals based on your current energy level. Helps prevent post-exertional malaise (PEM) by encouraging sustainable activity patterns.
+
+**Status**: ✅ Initial implementation complete
+**Location**: `HelpME-Pace/`
+**Type**: Web application (HTML/CSS/JavaScript)
+
+[Read more about HelpME Pace](HelpME-Pace/README.md)
+
+### HelpME Log
+(Planned) Activity and symptom logging tool.
+
+### HelpME Sleep
+(Planned) Sleep tracking and optimization tool.
+
+### Future Components
+Additional tools to be developed based on community needs.

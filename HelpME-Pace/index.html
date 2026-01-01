@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpME Pace - Adaptive Pomodoro Timer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HelpME Pace</h1>
+            <p class="subtitle">Adaptive Pacing Timer</p>
+        </header>
+
+        <main>
+            <div class="energy-selector">
+                <h2>Current Energy Level</h2>
+                <div class="energy-buttons">
+                    <button class="energy-btn" data-level="very-low">Very Low</button>
+                    <button class="energy-btn" data-level="low">Low</button>
+                    <button class="energy-btn active" data-level="moderate">Moderate</button>
+                    <button class="energy-btn" data-level="good">Good</button>
+                    <button class="energy-btn" data-level="excellent">Excellent</button>
+                </div>
+                <div class="interval-info">
+                    <span id="work-duration">15</span> min work /
+                    <span id="break-duration">5</span> min rest
+                </div>
+            </div>
+
+            <div class="timer-display">
+                <div class="phase-indicator" id="phase-indicator">READY</div>
+                <div class="time" id="timer-display">15:00</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="start-btn" class="control-btn primary">Start</button>
+                <button id="pause-btn" class="control-btn" disabled>Pause</button>
+                <button id="reset-btn" class="control-btn">Reset</button>
+                <button id="skip-btn" class="control-btn">Skip</button>
+            </div>
+
+            <div class="stats">
+                <h3>Today's Session</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-value" id="completed-pomodoros">0</span>
+                        <span class="stat-label">Completed Sessions</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="total-work-time">0</span>
+                        <span class="stat-label">Total Work (min)</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="total-rest-time">0</span>
+                        <span class="stat-label">Total Rest (min)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <h3>About Adaptive Pacing</h3>
+                <p>This timer adapts work and rest intervals based on your current energy level.
+                   Choose your energy level honestly to help prevent post-exertional malaise (PEM)
+                   and maintain sustainable activity levels.</p>
+                <details>
+                    <summary>Energy Level Guide</summary>
+                    <ul>
+                        <li><strong>Very Low:</strong> 5 min work / 15 min rest - Minimal activity days</li>
+                        <li><strong>Low:</strong> 10 min work / 10 min rest - Low energy, need frequent breaks</li>
+                        <li><strong>Moderate:</strong> 15 min work / 5 min rest - Balanced pacing</li>
+                        <li><strong>Good:</strong> 20 min work / 5 min rest - Higher energy, can sustain longer</li>
+                        <li><strong>Excellent:</strong> 25 min work / 5 min rest - Traditional pomodoro</li>
+                    </ul>
+                </details>
+            </div>
+        </main>
+
+        <footer>
+            <p>Part of the HelpME toolkit for energy management</p>
+        </footer>
+    </div>
+
+    <audio id="notification-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZSA0PWKzn7qlcGAg+ldz0xXIqBSl+zPLZjjoIGGS57OihUQ4LTqXh8bllHAU2j9Tz0H0vBSF1xu/glEILElyx6OyrWBgJPJXb88h0KwUme8rx3I4+CRdivOnno1QQC0yi4fG9aB8GM4zT8tB+MAUgdMXv45dFDBRbr+ftrFsZCTuU2/PJdiwFJXnJ8d2PRwkWYLvm6aRWEQtLoeHxwGogBjKM0/LPfzEGH3LE7+OZRQ0TWrDm7q1cGAk6lNvzyXcsBSR5yPHej0gJFV+45empVhELSqDh8cJrIQYxjNPy0H8xBh5yxO/jmkUNElqw5u6tXRkJOpTb88p3KwUkeMjx4I9ICRVfuOXqqVYSC0qg4fHCayEGMY3T8tCAMgYecsPv5JpFDRJasOburV0ZCTqU2/PKdywFI3jI8eCPSQkUX7jl6qpXEgpKoOHxwmwiBjCN0/LQgDIGHXLD7+SaRgwSWrDm765dGQk6lNv0y3csBSJ4yPHgj0kJFF+45eurVxIKSaDh8cJsIgYwjdPy0IAyBh1yw+/km0YMElqw5u+uXRkJOpTb9Mt3LAUieMjx4JBJCRNfuOXrq1gSCkmg4fHCbCIGL43T8tCAMgYdcsPv5JtGDBFasObvrV0ZCTuU2/TMdy0FIXjI8eCQSQkTXrjl66tYEgpJoOHxwm0iBi+N0/LQgTIGHXLD7+ScRgwRWrDm761eGQk7ldv0zHctBSF4yPHgkEoJE164JevrmVgSCkig4fHCbSIGL43T8tCBMgYdcsPv5JxGDBFasObvrV4ZCTuV2/TMdy0FIHjI8eCQSgkTXrjl66xYEgpIoOHxwm0iBi+O0/LQgTIGHXLD7+WcRgwRWq/m761eGQk7ldv0zXctBSB4yPHhkEoJEl645OusWBIKSKDh8cJtIgYwjtPy0IE" type="audio/wav">
+    </audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
