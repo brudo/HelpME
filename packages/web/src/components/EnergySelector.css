@@ -1,0 +1,92 @@
+.energy-selector {
+  margin-bottom: var(--spacing-lg);
+}
+
+.energy-selector-title {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--spacing-md);
+  text-align: center;
+  font-weight: 600;
+}
+
+.energy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.energy-button {
+  aspect-ratio: 1;
+  min-height: 60px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.energy-button:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.energy-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.energy-button.active {
+  border-color: currentColor;
+  box-shadow: 0 0 20px currentColor, 0 4px 12px var(--shadow);
+  transform: scale(1.05);
+}
+
+.energy-label {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Energy level specific colors */
+.energy-black {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: #ecf0f1;
+}
+
+.energy-red {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+}
+
+.energy-orange {
+  background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+  color: white;
+}
+
+.energy-yellow {
+  background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+  color: white;
+}
+
+.energy-green {
+  background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+  color: white;
+}
+
+.energy-blue {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  color: white;
+}
+
+@media (max-width: 640px) {
+  .energy-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .energy-button {
+    min-height: 70px;
+  }
+}

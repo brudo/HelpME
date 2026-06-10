@@ -2,6 +2,7 @@
   "name": "@helpme-pace/core",
   "version": "0.1.0",
   "description": "Pure TypeScript domain logic for HelpME Pace - pacing algorithms and event model",
+  "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {

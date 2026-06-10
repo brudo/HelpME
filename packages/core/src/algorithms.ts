@@ -176,8 +176,8 @@ export function detectOvershoot(
 export function contourRemainingDay(
   currentPlan: DayPlan,
   overshoot: OvershootDetection,
-  events: PaceEvent[],
-  now: Date
+  _events: PaceEvent[],
+  _now: Date
 ): DayPlan {
   if (!overshoot.isOvershoot || !overshoot.levelDrop) {
     return currentPlan;
